@@ -27,7 +27,7 @@ Other rules fixed here (all in `src/features/stats/stats.ts`, `STATS_RULES`, pin
 
 - `manual_activity` — kind (`steps`|`walk`), local `day`, final `steps`, `estimated_steps`, `distance_meters`, `duration_seconds`, `stride_meters`/`cadence_spm` used.
 - `goal_changes` — `effective_from` (unique day), `steps` (null = goal off).
-- HealthKit totals are **not** stored. `health-store.ts` mirrors query results in memory: full history once per day + trailing 8-day window on every refresh; per-minute data for the last 8 days.
+- HealthKit totals are **not** stored in the database; Apple Health stays the source of truth. `health-store.ts` mirrors query results in memory: full history once per day + trailing 8-day window on every refresh; per-minute data for the last 8 days. The last successful read is also saved to AsyncStorage (excluded from backups), for display only, so the app opens on numbers (changed 2027-01-01, docs/spec-fresh-today.md §1).
 - Preferences (persisted Zustand): `distanceUnit`, `heightCm`, `strideCm`, `cadenceSpm`.
 
 ## Modules

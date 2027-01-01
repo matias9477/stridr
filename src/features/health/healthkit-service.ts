@@ -51,29 +51,27 @@ export type HealthAccess =
    */
   | "requested";
 
+/**
+ * Throws when the check itself fails: that is a failed read, not a device
+ * without HealthKit, and must not wipe the numbers already on screen.
+ */
 export async function getHealthAccess(): Promise<HealthAccess> {
   const hk = healthKit();
   if (!hk) return "unavailable";
-  try {
-    if (!(await hk.isHealthDataAvailableAsync())) return "unavailable";
-    const status = await hk.getRequestStatusForAuthorization({ toRead: [STEP] });
-    return status === hk.AuthorizationRequestStatus.shouldRequest ? "notRequested" : "requested";
-  } catch (error) {
-    console.error("[health/getHealthAccess] failed", error);
-    return "unavailable";
-  }
+  if (!(await hk.isHealthDataAvailableAsync())) return "unavailable";
+  const status = await hk.getRequestStatusForAuthorization({ toRead: [STEP] });
+  return status === hk.AuthorizationRequestStatus.shouldRequest ? "notRequested" : "requested";
 }
 
 /** Shows the system sheet (only the first time — iOS ignores repeats). Read-only: we never write. */
-export async function requestHealthAccess(): Promise<HealthAccess> {
+export async function requestHealthAccess(): Promise<void> {
   const hk = healthKit();
-  if (!hk) return "unavailable";
+  if (!hk) return;
   try {
     await hk.requestAuthorization({ toRead: [STEP] });
   } catch (error) {
     console.error("[health/requestHealthAccess] failed", error);
   }
-  return getHealthAccess();
 }
 
 /**

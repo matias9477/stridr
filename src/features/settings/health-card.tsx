@@ -44,7 +44,7 @@ export function HealthCard({ stats }: { stats: StepStats }) {
           ) : (
             <T variant="label" tone="tertiary">
               {access === "requested"
-                ? stats.healthError
+                ? stats.syncFailed
                   ? t("settings.health.syncFailed")
                   : t("settings.health.synced")
                 : "—"}

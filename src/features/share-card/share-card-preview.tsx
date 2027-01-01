@@ -73,9 +73,9 @@ export function ShareCardPreview() {
     }
   }
 
-  if (stats.isLoading) return <LoadingState />;
+  if (stats.todayLoading) return <LoadingState />;
   if (model === null) {
-    if (stats.dbError || stats.healthError) {
+    if (stats.dbError || stats.todayError) {
       return <ErrorState onRetry={stats.retry} />;
     }
     return <EmptyState message={t("shareCard.empty")} />;

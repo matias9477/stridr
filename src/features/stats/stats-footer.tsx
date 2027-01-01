@@ -13,21 +13,34 @@ export function StatsFooter({ stats, now }: { stats: StepStats; now: Date }) {
   const c = useThemeColors();
   const csv = useCsvExport(stats);
 
+  const failed = stats.access === "requested" && stats.syncFailed;
   const syncLabel =
     stats.access !== "requested"
       ? t("stats.footer.manualOnly")
-      : stats.lastSyncedAt === null
-        ? t("common.loading")
-        : t("stats.footer.synced", { ago: syncedAgo(stats.lastSyncedAt, now.getTime()) });
+      : failed
+        ? t("today.sync.failed")
+        : stats.lastSyncedAt === null
+          ? t("common.loading")
+          : t("stats.footer.synced", { ago: syncedAgo(stats.lastSyncedAt, now.getTime()) });
 
   return (
     <View className="flex-row items-center justify-between px-1">
-      <View className="flex-row items-center gap-1.5">
-        <MaterialIcons name="cloud-done" size={14} color={c.textTertiary} />
-        <T variant="micro" tone="tertiary">
+      <Pressable
+        accessibilityRole={failed ? "button" : undefined}
+        disabled={!failed}
+        onPress={() => void stats.retry()}
+        hitSlop={8}
+        className="flex-row items-center gap-1.5 active:opacity-60"
+      >
+        <MaterialIcons
+          name={failed ? "cloud-off" : "cloud-done"}
+          size={14}
+          color={c.textTertiary}
+        />
+        <T variant="micro" tone={failed ? "primary" : "tertiary"}>
           {syncLabel}
         </T>
-      </View>
+      </Pressable>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: csv.disabled, busy: csv.busy }}

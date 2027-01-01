@@ -24,7 +24,9 @@ export function NudgeSync(): null {
   const goal = stats.currentGoal;
 
   useEffect(() => {
-    if (stats.isLoading) return;
+    // Without a fresh read today's steps are unknown, not zero: leave the pending
+    // nudge alone. Switching nudges off still cancels it.
+    if (enabled && !stats.todayLive) return;
     let stale = false;
     void (async () => {
       const plan = enabled ? planPaceNudge({ now: new Date(), total, goal }) : null;
@@ -43,7 +45,7 @@ export function NudgeSync(): null {
     return () => {
       stale = true;
     };
-  }, [stats.isLoading, enabled, total, goal, stats.today, t]);
+  }, [stats.todayLive, enabled, total, goal, stats.today, t]);
 
   return null;
 }

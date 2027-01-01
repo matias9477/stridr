@@ -79,7 +79,7 @@ function DistanceTile({ stats }: { stats: StepStats }) {
   const { strideMeters } = useEstimationSettings();
   const total = stats.todayTotal?.total ?? null;
   const status: CardStatus =
-    baseCardStatus(stats) ??
+    baseCardStatus(stats, { today: true }) ??
     (total === null ? { kind: "empty", message: t("today.metrics.noStepsYet") } : READY);
   return (
     <StatTile

@@ -10,7 +10,8 @@ import { useStepStats } from "./use-step-stats";
  */
 export function GoalMomentSync(): null {
   const stats = useStepStats();
-  const met = stats.isLoading ? null : stats.todayTotal?.goalMet === true;
+  // Live reads only: a restored "not met" followed by a fresh "met" isn't a crossing.
+  const met = stats.todayLive ? stats.todayTotal?.goalMet === true : null;
   useMomentHaptic(met, haptics.celebrate);
   return null;
 }

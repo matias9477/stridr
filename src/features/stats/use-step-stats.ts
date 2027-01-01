@@ -61,8 +61,11 @@ export function useStepStats() {
     };
   }, [health.daily, health.minutes, manualByDay, goals.data, today, weekStart]);
 
-  const healthLoading =
-    health.status === "idle" || (health.status === "loading" && health.lastSyncedAt === null);
+  // Numbers already held stay on screen through a refresh or a failed one, so
+  // loading and error only apply while there is nothing to show.
+  const failed = health.status === "error";
+  const dbLoading = manual.isLoading || goals.isLoading;
+  const isLoading = dbLoading || (health.syncedDay === null && !failed);
 
   return {
     ...derived,
@@ -72,9 +75,17 @@ export function useStepStats() {
     access: health.access,
     lastSyncedAt: health.lastSyncedAt,
     limitedFrom: health.limitedFrom,
-    isLoading: healthLoading || manual.isLoading || goals.isLoading,
+    /** History: nothing read or restored yet. */
+    isLoading,
+    /** Today: a copy from an earlier day says nothing about today. */
+    todayLoading: dbLoading || (health.syncedDay !== today && !failed),
     /** HealthKit failures surface here; manual data still renders (partial results beat a blank screen). */
-    healthError: health.status === "error" ? health.error : null,
+    healthError: failed && health.syncedDay === null ? health.error : null,
+    todayError: failed && health.syncedDay !== today ? health.error : null,
+    /** The last read failed, whether or not older numbers are still showing. */
+    syncFailed: failed,
+    /** Read by this process for today — what widgets and nudges may act on. */
+    todayLive: !dbLoading && health.liveDay === today,
     dbError: manual.error ?? goals.error ?? null,
     retry: health.refresh,
   };

@@ -19,11 +19,11 @@ export function SyncStrip({ stats, now }: { stats: StepStats; now: Date }) {
   const requestAccess = useHealthStore((s) => s.requestAccess);
 
   let line: { text: string; onPress?: () => void; live?: boolean };
-  if (stats.isLoading) line = { text: t("common.loading") };
+  if (stats.todayLoading) line = { text: t("common.loading") };
   else if (stats.access === "unavailable") line = { text: t("today.sync.unavailable") };
   else if (stats.access === "notRequested")
     line = { text: t("today.sync.connect"), onPress: () => void requestAccess() };
-  else if (stats.healthError)
+  else if (stats.syncFailed)
     line = { text: t("today.sync.failed"), onPress: () => void stats.retry() };
   else if (stats.lastSyncedAt !== null)
     line = {

@@ -8,12 +8,15 @@ import type { StepStats } from "./use-step-stats";
  *
  * - `healthOnly`: the card is built purely from HealthKit (intraday data has
  *   no manual equivalent), so missing access is that card's empty state.
+ * - `today`: the card shows today's numbers, which an earlier day's saved copy
+ *   can't answer. Implied by `healthOnly` (intraday cards are all about today).
  */
 export function baseCardStatus(
   stats: StepStats,
-  opts: { healthOnly?: boolean } = {},
+  opts: { healthOnly?: boolean; today?: boolean } = {},
 ): Exclude<CardStatus, { kind: "ready" }> | null {
-  if (stats.isLoading) return { kind: "loading" };
+  const today = opts.today || opts.healthOnly;
+  if (today ? stats.todayLoading : stats.isLoading) return { kind: "loading" };
   if (stats.dbError) return { kind: "error" };
   if (opts.healthOnly) {
     if (stats.access === "unavailable") {
@@ -23,6 +26,8 @@ export function baseCardStatus(
       return { kind: "empty", message: i18n.t("cards.healthNotConnected") };
     }
   }
-  if (stats.healthError) return { kind: "error", onRetry: () => void stats.retry() };
+  if (today ? stats.todayError : stats.healthError) {
+    return { kind: "error", onRetry: () => void stats.retry() };
+  }
   return null;
 }

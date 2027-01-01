@@ -13,6 +13,13 @@ Living roadmap. Anything under **Critical path to v1.0** has to land before v1.0
 - Verified on device (2026-10-28): HealthKit totals match the Health app, background delivery refreshes the widget, pace nudges fire and cancel correctly, the share card posts cleanly. Final icon + splash are in `assets/images/`. Spec decisions reviewed after real use: manual steps add on top, no-data days are skipped, cadence stays 100 spm, the stride default dropped to 0.70 m, the record's "since" line only shows for limited access, and turning the goal off pauses a streak instead of ending it. Decided 2026-10-28: light mode stays a color swap of the dark design (same shapes and fonts) — `DESIGN_light mode.md`'s square corners and Space Grotesk are not planned; the activity log's per-day distance follows the current stride on purpose, like Today and Stats. RevenueCat is live: the lifetime product, `pro` entitlement and `default` offering are set up and a sandbox purchase unlocks Pro.
 - Daily target picker: a scrub ruler (100 steps per tick) plus tap-the-number to type an exact goal, replacing the ±500 stepper that took 10 taps to reach 5K and couldn't land on odd values.
 
+- Last known numbers (docs/spec-fresh-today.md §1): the app opens on the last successful Health read instead of skeletons or an error, a read that fails in the background (locked phone) leaves the widgets and the nudge untouched, and background delivery is configured before subscribing so later wakes still reach the app.
+
+## Verify on a physical iPhone
+
+- [ ] Background reads (#1): log the first read's error on a locked wake (`com.kingstinct.healthkit` / `BackgroundDelivery`), walk with the app closed, and check the widgets update on the second and later wakes and after iOS terminates the app. If wakes are too sparse, evaluate `expo-background-task` (changes the "No BGTaskScheduler" decision in docs/spec-steps-core.md).
+- [ ] Privacy policy: add the saved copy of step totals (on device, excluded from backups) to the Data Storage section in the portfolio repo before the release that ships it.
+
 ## Critical path to v1.0
 
 ### Product

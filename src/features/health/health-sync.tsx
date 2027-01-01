@@ -14,7 +14,7 @@ const OBSERVER_DEBOUNCE_MS = 1500;
  * stays open. Mounted once in app/_layout.tsx.
  */
 export function HealthSync(): null {
-  const access = useHealthStore((s) => s.access);
+  const observersReady = useHealthStore((s) => s.observersReady);
 
   useEffect(() => {
     const { initialize, refresh } = useHealthStore.getState();
@@ -25,8 +25,9 @@ export function HealthSync(): null {
     return () => sub.remove();
   }, []);
 
+  // Not `access`: subscribing has to wait for background delivery to be configured.
   useEffect(() => {
-    if (access !== "requested") return;
+    if (!observersReady) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const unsubscribe = subscribeToStepChanges(() => {
       clearTimeout(timer);
@@ -36,7 +37,7 @@ export function HealthSync(): null {
       clearTimeout(timer);
       unsubscribe();
     };
-  }, [access]);
+  }, [observersReady]);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;

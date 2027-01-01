@@ -57,13 +57,16 @@ export function WidgetSync(): null {
   const isPro = useIsPro();
   const entitlementKnown = usePurchasesStore((s) => s.isReady && s.error === null);
 
-  const { isLoading, todayTotal, currentGoal, days, today, weekView, access, hourly, activity } =
+  const { todayLive, todayTotal, currentGoal, days, today, weekView, access, hourly, activity } =
     stats;
 
   // Explicit fields, not `stats`: the hook returns a fresh object every render,
   // and unrelated health-store updates (lastSyncedAt) shouldn't re-push the timeline.
   useEffect(() => {
-    if (Platform.OS !== "ios" || isLoading || !entitlementKnown) return;
+    if (Platform.OS !== "ios" || !entitlementKnown) return;
+    // Without a fresh read (locked phone, restored copy) the widget keeps what it
+    // has. The locked view carries no step data, so it never waits.
+    if (isPro && !todayLive) return;
     const native = loadWidgets();
     if (!native) return;
     try {
@@ -105,7 +108,7 @@ export function WidgetSync(): null {
   }, [
     entitlementKnown,
     isPro,
-    isLoading,
+    todayLive,
     todayTotal,
     currentGoal,
     days,

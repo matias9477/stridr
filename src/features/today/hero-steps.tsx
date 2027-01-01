@@ -29,7 +29,7 @@ export function HeroSteps({ stats, now }: { stats: StepStats; now: Date }) {
   const c = useThemeColors();
   const requestAccess = useHealthStore((s) => s.requestAccess);
   const progress = todayProgress(stats.todayTotal, now);
-  const base = baseCardStatus(stats);
+  const base = baseCardStatus(stats, { today: true });
 
   const needsConnect = stats.access === "notRequested" && progress.total === null;
   const value = progress.total === null ? "—" : formatSteps(progress.total);
