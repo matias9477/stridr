@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import Animated, { FadeInDown, FadeOut, LinearTransition } from "react-native-reanimated";
 import { ActivityLog } from "@/src/features/activity/activity-log";
+import { usePullRefresh } from "@/src/features/health/use-pull-refresh";
 import { useIsPro } from "@/src/features/purchases/purchases-store";
 import { CustomRangeEditor } from "@/src/features/stats/custom-range/custom-range-form";
 import { customChipLabel } from "@/src/features/stats/custom-range/custom-range-label";
@@ -34,6 +35,7 @@ export default function StatsScreen() {
   const router = useRouter();
   const stats = useStepStats();
   const now = useNow();
+  const pullRefresh = usePullRefresh();
   const isPro = useIsPro();
   const customRange = usePreferencesStore((s) => s.customRange);
   const setCustomRange = usePreferencesStore((s) => s.setCustomRange);
@@ -59,7 +61,7 @@ export default function StatsScreen() {
   };
 
   return (
-    <Screen>
+    <Screen pullRefresh={pullRefresh}>
       <AppHeader
         section={t("tabs.stats")}
         action={{

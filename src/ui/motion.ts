@@ -30,6 +30,8 @@ export const DURATION = {
   blink: 220,
   /** Loading skeleton breath: each half of the fade out/in (Reduce Motion off only). */
   pulse: 800,
+  /** Shortest time the pull-to-refresh spinner stays, so an instant read doesn't flicker. */
+  refreshHold: 600,
 } as const;
 
 export const SPRING = {

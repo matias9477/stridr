@@ -51,6 +51,10 @@ export const haptics = {
   toggleOff: () => lib()?.Presets.System.impactSoft(),
   /** Irreversible action confirmed (delete). */
   destructive: () => lib()?.Presets.cleave(),
+  /** Pulled far enough to refresh — one light, crisp tap. */
+  pullArmed: () => lib()?.Presets.System.impactLight(),
+  /** Pulled-for data arrived, as the spinner closes — one soft confirmation. */
+  refreshed: () => lib()?.Presets.System.impactSoft(),
 
   // --- outcomes ---------------------------------------------------------------
   /** A save/create landed. */

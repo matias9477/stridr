@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { usePullRefresh } from "@/src/features/health/use-pull-refresh";
 import { useStepStats } from "@/src/features/stats/use-step-stats";
 import { CadenceCard } from "@/src/features/today/cadence-card";
 import { HeroSteps } from "@/src/features/today/hero-steps";
@@ -17,9 +18,10 @@ export default function TodayScreen() {
   const router = useRouter();
   const stats = useStepStats();
   const now = useNow();
+  const pullRefresh = usePullRefresh();
 
   return (
-    <Screen>
+    <Screen pullRefresh={pullRefresh}>
       <AppHeader
         section={t("tabs.today")}
         action={{

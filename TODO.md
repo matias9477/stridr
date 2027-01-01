@@ -15,8 +15,11 @@ Living roadmap. Anything under **Critical path to v1.0** has to land before v1.0
 
 - Last known numbers (docs/spec-fresh-today.md §1): the app opens on the last successful Health read instead of skeletons or an error, a read that fails in the background (locked phone) leaves the widgets and the nudge untouched, and background delivery is configured before subscribing so later wakes still reach the app.
 
+- Pull to refresh (docs/spec-fresh-today.md §2): Today and Stats re-read Health on a pull, keeping the numbers on screen, with one tap at the threshold and one at the end. The native iOS control stays; the read starts on release.
+
 ## Verify on a physical iPhone
 
+- [ ] Pull to refresh (#3): check whether the native `RefreshControl` plays its own tap — if it does, remove `haptics.pullArmed()` (and check it respects the Haptics switch). Confirm the spinner sits below the status bar and tune the two intents by feel.
 - [ ] Background reads (#1): log the first read's error on a locked wake (`com.kingstinct.healthkit` / `BackgroundDelivery`), walk with the app closed, and check the widgets update on the second and later wakes and after iOS terminates the app. If wakes are too sparse, evaluate `expo-background-task` (changes the "No BGTaskScheduler" decision in docs/spec-steps-core.md).
 - [ ] Privacy policy: add the saved copy of step totals (on device, excluded from backups) to the Data Storage section in the portfolio repo before the release that ships it.
 
