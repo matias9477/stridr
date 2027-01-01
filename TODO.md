@@ -12,21 +12,10 @@ Living roadmap. Anything under **Critical path to v1.0** has to land before v1.0
 - Pro split (docs/spec-pro-split.md): Stridr Pro is a single lifetime unlock. It opens the 90D / All / Custom Stats ranges, and the widgets; free keeps Today, 7D/30D, manual activities, nudges, the share card and CSV export (your own data is never paywalled). Gates route to `/paywall?variant=stats|widgets` (per-gate headline, store price, restore). Free users' widgets show "Pro unlocks widgets" and deep-link to the paywall, and onboarding ends with the Pro offer (the paywall's copy and screenshots) with "Continue free". Onboarding also asks for a daily target (step 3, the Settings ruler, the 7-day median one tap away once Health has data). The `MOCK_PRO` dev bypass is gone, so gates lock for real; DeveloperSection → "Simulate free tier" stages the locked states on a build that owns Pro.
 - Verified on device (2026-10-28): HealthKit totals match the Health app, background delivery refreshes the widget, pace nudges fire and cancel correctly, the share card posts cleanly. Final icon + splash are in `assets/images/`. Spec decisions reviewed after real use: manual steps add on top, no-data days are skipped, cadence stays 100 spm, the stride default dropped to 0.70 m, the record's "since" line only shows for limited access, and turning the goal off pauses a streak instead of ending it. Decided 2026-10-28: light mode stays a color swap of the dark design (same shapes and fonts) — `DESIGN_light mode.md`'s square corners and Space Grotesk are not planned; the activity log's per-day distance follows the current stride on purpose, like Today and Stats. RevenueCat is live: the lifetime product, `pro` entitlement and `default` offering are set up and a sandbox purchase unlocks Pro.
 - Daily target picker: a scrub ruler (100 steps per tick) plus tap-the-number to type an exact goal, replacing the ±500 stepper that took 10 taps to reach 5K and couldn't land on odd values.
-
 - Last known numbers (docs/spec-fresh-today.md §1): the app opens on the last successful Health read instead of skeletons or an error, a read that fails in the background (locked phone) leaves the widgets and the nudge untouched, and background delivery is configured before subscribing so later wakes still reach the app.
-
 - Pull to refresh (docs/spec-fresh-today.md §2): Today and Stats re-read Health on a pull, keeping the numbers on screen, with one tap at the threshold and one at the end. The native iOS control stays; the read starts on release.
-
 - Hourly view (docs/spec-fresh-today.md §3): tapping Today's cadence card opens a 24-hour chart with exact steps per bar and a list of hours, with hand-logged steps shown apart so it adds up. Only the busiest hour is highlighted and a dot marks the current one.
-
-- Legible Today cards (docs/spec-fresh-today.md §4): the peak card reads "Busiest hour" with its range and steps, active time says what counts, and each card opens a screen with the numbers behind it (the distance one changes step length and unit).
-
-## Verify on a physical iPhone
-
-- [ ] Today cards (#5): VoiceOver reads each card as one button, and labels fit with larger text on the smallest supported iPhone.
-- [ ] Pull to refresh (#3): check whether the native `RefreshControl` plays its own tap — if it does, remove `haptics.pullArmed()` (and check it respects the Haptics switch). Confirm the spinner sits below the status bar and tune the two intents by feel.
-- [ ] Background reads (#1): log the first read's error on a locked wake (`com.kingstinct.healthkit` / `BackgroundDelivery`), walk with the app closed, and check the widgets update on the second and later wakes and after iOS terminates the app. If wakes are too sparse, evaluate `expo-background-task` (changes the "No BGTaskScheduler" decision in docs/spec-steps-core.md).
-- [ ] Privacy policy: add the saved copy of step totals (on device, excluded from backups) to the Data Storage section in the portfolio repo before the release that ships it.
+- Legible Today cards (docs/spec-fresh-today.md §4): the peak card reads "Busiest hour" with its range and steps, active time says what counts, and each card opens a screen with the numbers behind it (the distance one changes step length and unit). The four items above were tested by hand 2027-01-01.
 
 ## Critical path to v1.0
 
@@ -36,6 +25,7 @@ Living roadmap. Anything under **Critical path to v1.0** has to land before v1.0
 ### App-store readiness
 - [ ] Restore on a fresh install, and the locked widgets with DeveloperSection → "Simulate free tier" (sandbox purchase verified 2026-10-28)
 - [ ] Privacy policy URL (`https://www.matiasturra.dev/privacy/stridr`, live since 2026-10-25) entered in App Store Connect
+- [ ] Privacy policy text: add the saved copy of step totals (on device, excluded from backups) to Data Storage in the portfolio repo before releasing it
 - [ ] store.config.json copy finalized (en-US + es-ES); `eas metadata:lint` then `eas metadata:push`
 - [ ] 4 screenshots per DESIGN.md headlines (stage states with the __DEV__ DeveloperSection; upload manually in App Store Connect — EAS metadata does not cover screenshots)
 
