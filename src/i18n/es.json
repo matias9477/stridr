@@ -13,7 +13,8 @@
     "error": "Algo salió mal",
     "retry": "Reintentar",
     "viewMore": "Ver {{count}} más",
-    "viewLess": "Ver menos"
+    "viewLess": "Ver menos",
+    "done": "Listo"
   },
   "time": {
     "justNow": "ahora",
@@ -139,7 +140,22 @@
       "current": "{{time}} actual",
       "empty": "Aún no hay pasos registrados hoy.",
       "barA11y": "{{time}}: {{steps}} pasos",
-      "barEmptyA11y": "{{time}}: sin pasos"
+      "barEmptyA11y": "{{time}}: sin pasos",
+      "busiestA11y": "Hora pico {{range}}, {{steps}} pasos"
+    },
+    "details": {
+      "openHint": "Abre los detalles",
+      "hourly": {
+        "title": "Por hora",
+        "intro": "Tus pasos de hoy en cada hora, según Salud de Apple.",
+        "selected": "{{range}} · {{steps}} pasos",
+        "selectedEmpty": "{{range}} · sin pasos",
+        "selectedFuture": "{{range}} · aún no llega",
+        "legend": "La barra sólida es tu hora pico. El punto marca la hora actual.",
+        "list": "Horas con pasos",
+        "manual": "Registrados a mano, sin hora",
+        "total": "Total de hoy"
+      }
     },
     "stride": {
       "title": "Paso {{cm}} cm",

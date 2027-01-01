@@ -1,4 +1,5 @@
 import { addDaysToKey, type DayKey } from "@/src/lib/day";
+import { hourStates, peakHour } from "../intraday";
 import {
   averageOf,
   buildDailyTotals,
@@ -39,6 +40,26 @@ function run(n: number, steps: number, endAgo = 1): Record<DayKey, number> {
   for (let i = 0; i < n; i++) out[ago(endAgo + i)] = steps;
   return out;
 }
+
+describe("hourStates", () => {
+  const day = (steps: Record<number, number>) =>
+    Array.from({ length: 24 }, (_, hour) => steps[hour] ?? null);
+
+  it("highlights exactly the busiest hour, the later one on a tie", () => {
+    const hourly = day({ 8: 900, 13: 900, 14: 500 });
+    const states = hourStates(hourly, 15);
+    expect(states.filter((s) => s === "peak")).toHaveLength(1);
+    expect(states[peakHour(hourly)?.hour ?? -1]).toBe("peak");
+    expect(states[13]).toBe("peak");
+    expect(states[8]).toBe("steps");
+  });
+
+  it("tells a quiet past hour from one that hasn't happened", () => {
+    const states = hourStates(day({ 9: 100 }), 11);
+    expect(states[11]).toBe("empty");
+    expect(states[12]).toBe("future");
+  });
+});
 
 describe("buildDailyTotals", () => {
   it("never turns a day without data into zero", () => {

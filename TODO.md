@@ -17,6 +17,8 @@ Living roadmap. Anything under **Critical path to v1.0** has to land before v1.0
 
 - Pull to refresh (docs/spec-fresh-today.md §2): Today and Stats re-read Health on a pull, keeping the numbers on screen, with one tap at the threshold and one at the end. The native iOS control stays; the read starts on release.
 
+- Hourly view (docs/spec-fresh-today.md §3): tapping Today's cadence card opens a 24-hour chart with exact steps per bar and a list of hours, with hand-logged steps shown apart so it adds up. Only the busiest hour is highlighted and a dot marks the current one.
+
 ## Verify on a physical iPhone
 
 - [ ] Pull to refresh (#3): check whether the native `RefreshControl` plays its own tap — if it does, remove `haptics.pullArmed()` (and check it respects the Haptics switch). Confirm the spinner sits below the status bar and tune the two intents by feel.
@@ -36,7 +38,8 @@ Living roadmap. Anything under **Critical path to v1.0** has to land before v1.0
 
 ## v1.1+ backlog
 
-- Hourly tab (Stitch `hourly_cadence`): idle-stretch detection, hourly reminders, intraday timeline. Deferred — not in the product spec MVP; Today's cadence card covers the intraday view.
+- Hourly tab (Stitch `hourly_cadence`): idle-stretch detection, hourly reminders. Deferred — not in the product spec MVP; the intraday view shipped as a screen behind Today's cadence card.
+- Hourly view for past days: the app already holds per-minute data for 8 days; older needs a new Health query.
 - Share card for past days (from Stats) — needs hourly minutes for arbitrary dates; `buildShareCard({ day })` already takes the day.
 - Stride calibration walk (spec §4 "future version").
 

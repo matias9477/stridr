@@ -60,3 +60,18 @@ export function peakHour(hourly: readonly (number | null)[]): PeakHour | null {
   });
   return best;
 }
+
+export type HourState = "peak" | "steps" | "empty" | "future";
+
+/**
+ * How each of the 24 bars reads. Only the busiest hour is highlighted — the
+ * same one the peak tile names, ties included (spec fresh-today §3).
+ */
+export function hourStates(hourly: readonly (number | null)[], currentHour: number): HourState[] {
+  const peak = peakHour(hourly);
+  return hourly.map((steps, hour) => {
+    if (peak?.hour === hour) return "peak";
+    if (steps !== null && steps > 0) return "steps";
+    return hour > currentHour ? "future" : "empty";
+  });
+}

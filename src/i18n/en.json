@@ -13,7 +13,8 @@
     "error": "Something went wrong",
     "retry": "Retry",
     "viewMore": "View {{count}} more",
-    "viewLess": "View less"
+    "viewLess": "View less",
+    "done": "Done"
   },
   "time": {
     "justNow": "just now",
@@ -139,7 +140,22 @@
       "current": "{{time}} current",
       "empty": "No steps recorded yet today.",
       "barA11y": "{{time}}: {{steps}} steps",
-      "barEmptyA11y": "{{time}}: no steps"
+      "barEmptyA11y": "{{time}}: no steps",
+      "busiestA11y": "Busiest hour {{range}}, {{steps}} steps"
+    },
+    "details": {
+      "openHint": "Opens details",
+      "hourly": {
+        "title": "By hour",
+        "intro": "Your steps in each hour of today, from Apple Health.",
+        "selected": "{{range}} · {{steps}} steps",
+        "selectedEmpty": "{{range}} · no steps",
+        "selectedFuture": "{{range}} · not yet",
+        "legend": "The solid bar is your busiest hour. The dot marks the current hour.",
+        "list": "Hours with steps",
+        "manual": "Logged by hand, no time of day",
+        "total": "Today's total"
+      }
     },
     "stride": {
       "title": "Step {{cm}} cm",

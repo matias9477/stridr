@@ -93,6 +93,16 @@ export function timeLabel(date: Date): string {
   return formatDate(date, "HH:mm");
 }
 
+/** 14 → "14:00". */
+export function hourLabel(hour: number): string {
+  return `${String(hour % 24).padStart(2, "0")}:00`;
+}
+
+/** The clock hour starting at `hour`: 14 → "14:00–15:00", 23 → "23:00–00:00". */
+export function hourRange(hour: number): string {
+  return `${hourLabel(hour)}–${hourLabel(hour + 1)}`;
+}
+
 /** "2m ago"-style sync age. */
 export function syncedAgo(at: number, now: number = Date.now()): string {
   const minutes = Math.max(0, Math.round((now - at) / 60_000));

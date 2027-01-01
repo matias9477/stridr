@@ -1,4 +1,11 @@
-import { formatCompact, formatGoalPercent, formatSignedPercent } from "../format";
+import { formatCompact, formatGoalPercent, formatSignedPercent, hourRange } from "../format";
+
+describe("hourRange", () => {
+  it("names the whole clock hour, wrapping at midnight", () => {
+    expect(hourRange(9)).toBe("09:00–10:00");
+    expect(hourRange(23)).toBe("23:00–00:00");
+  });
+});
 
 describe("formatCompact", () => {
   it("truncates so it never reaches a round number early", () => {

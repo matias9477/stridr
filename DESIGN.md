@@ -200,7 +200,7 @@ The design uses tight, technical corners. A subtle radius softens the high-contr
 
 ### Step Histograms & Charts
 - Pure monochrome vertical bars.
-- Inactive or historical periods render as solid `#262626` bars. Current or target-exceeding intervals render in pure `#FFFFFF`.
+- Inactive or historical periods render as solid `#262626` bars. One bar per chart is solid `#FFFFFF`: the best one (busiest hour today, peak day or bucket in Stats). The current hour is marked by a dot under the baseline, never by the bar's tone.
 - Baseline axis uses a 1px solid `#404040` hairline with monospaced hour/day labels underneath in `label-micro`.
 
 ### Lists & Activity Logs

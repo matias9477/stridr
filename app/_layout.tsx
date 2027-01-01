@@ -73,6 +73,10 @@ function RootStack() {
         name="share-card"
         options={{ presentation: "modal", title: t("shareCard.title") }}
       />
+      <Stack.Screen
+        name="details/hourly"
+        options={{ presentation: "modal", title: t("today.details.hourly.title") }}
+      />
     </Stack>
   );
 }
