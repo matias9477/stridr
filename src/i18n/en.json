@@ -127,11 +127,11 @@
       "distance": "Distance est.",
       "stride": "{{value}} cm step",
       "noStepsYet": "No steps yet today.",
-      "activeTime": "Active time est.",
-      "cadence": "~{{value}} steps/min avg",
+      "activeTime": "Active time",
+      "activeCaption": "Minutes with {{value}}+ steps",
       "activeEmpty": "No brisk walking yet today.",
-      "peak": "Peak interval",
-      "peakCaption": "{{steps}} steps in 60m",
+      "peak": "Busiest hour",
+      "peakCaption": "{{steps}} steps",
       "peakEmpty": "No hourly data yet."
     },
     "cadence": {
@@ -145,6 +145,26 @@
     },
     "details": {
       "openHint": "Opens details",
+      "average": {
+        "intro": "The average of your last 7 completed days, including steps logged by hand. Today isn't over, so it's left out, and so are days with no data.",
+        "current": "Last 7 days",
+        "previous": "The 7 days before",
+        "average": "Average",
+        "change": "Change"
+      },
+      "distance": {
+        "intro": "An estimate: today's steps times your step length. No GPS involved.",
+        "steps": "Steps today",
+        "stride": "Step length",
+        "result": "Distance",
+        "changeStride": "Change step length"
+      },
+      "active": {
+        "intro": "A minute counts as active when it has {{value}} steps or more. Slower minutes aren't counted.",
+        "pace": "Average pace while active",
+        "paceValue": "~{{value}} steps/min",
+        "manual": "The {{steps}} steps you logged by hand today have no time of day, so they aren't counted here."
+      },
       "hourly": {
         "title": "By hour",
         "intro": "Your steps in each hour of today, from Apple Health.",

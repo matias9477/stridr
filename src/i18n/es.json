@@ -127,16 +127,16 @@
       "distance": "Distancia est.",
       "stride": "Paso {{value}} cm",
       "noStepsYet": "Aún no hay pasos hoy.",
-      "activeTime": "Tiempo activo est.",
-      "cadence": "~{{value}} pasos/min prom.",
+      "activeTime": "Tiempo activo",
+      "activeCaption": "Minutos con {{value}}+ pasos",
       "activeEmpty": "Aún no caminaste a buen ritmo hoy.",
       "peak": "Hora pico",
-      "peakCaption": "{{steps}} pasos en 60 min",
+      "peakCaption": "{{steps}} pasos",
       "peakEmpty": "Aún no hay datos por hora."
     },
     "cadence": {
       "title": "Cadencia temporal",
-      "subtitle": "Radar 24 horas",
+      "subtitle": "Radar 24 h",
       "current": "{{time}} actual",
       "empty": "Aún no hay pasos registrados hoy.",
       "barA11y": "{{time}}: {{steps}} pasos",
@@ -145,6 +145,26 @@
     },
     "details": {
       "openHint": "Abre los detalles",
+      "average": {
+        "intro": "El promedio de tus últimos 7 días completos, incluidos los pasos registrados a mano. Hoy no cuenta porque no ha terminado, ni los días sin datos.",
+        "current": "Últimos 7 días",
+        "previous": "Los 7 días anteriores",
+        "average": "Promedio",
+        "change": "Cambio"
+      },
+      "distance": {
+        "intro": "Una estimación: los pasos de hoy por el largo de tu paso. No usa GPS.",
+        "steps": "Pasos hoy",
+        "stride": "Largo de paso",
+        "result": "Distancia",
+        "changeStride": "Cambiar largo de paso"
+      },
+      "active": {
+        "intro": "Un minuto cuenta como activo cuando tiene {{value}} pasos o más. Los minutos más lentos no cuentan.",
+        "pace": "Ritmo promedio en actividad",
+        "paceValue": "~{{value}} pasos/min",
+        "manual": "Los {{steps}} pasos que registraste a mano hoy no tienen hora, así que no se cuentan aquí."
+      },
       "hourly": {
         "title": "Por hora",
         "intro": "Tus pasos de hoy en cada hora, según Salud de Apple.",

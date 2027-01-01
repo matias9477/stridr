@@ -19,8 +19,11 @@ Living roadmap. Anything under **Critical path to v1.0** has to land before v1.0
 
 - Hourly view (docs/spec-fresh-today.md §3): tapping Today's cadence card opens a 24-hour chart with exact steps per bar and a list of hours, with hand-logged steps shown apart so it adds up. Only the busiest hour is highlighted and a dot marks the current one.
 
+- Legible Today cards (docs/spec-fresh-today.md §4): the peak card reads "Busiest hour" with its range and steps, active time says what counts, and each card opens a screen with the numbers behind it (the distance one changes step length and unit).
+
 ## Verify on a physical iPhone
 
+- [ ] Today cards (#5): VoiceOver reads each card as one button, and labels fit with larger text on the smallest supported iPhone.
 - [ ] Pull to refresh (#3): check whether the native `RefreshControl` plays its own tap — if it does, remove `haptics.pullArmed()` (and check it respects the Haptics switch). Confirm the spinner sits below the status bar and tune the two intents by feel.
 - [ ] Background reads (#1): log the first read's error on a locked wake (`com.kingstinct.healthkit` / `BackgroundDelivery`), walk with the app closed, and check the widgets update on the second and later wakes and after iOS terminates the app. If wakes are too sparse, evaluate `expo-background-task` (changes the "No BGTaskScheduler" decision in docs/spec-steps-core.md).
 - [ ] Privacy policy: add the saved copy of step totals (on device, excluded from backups) to the Data Storage section in the portfolio repo before the release that ships it.

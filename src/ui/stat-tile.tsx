@@ -1,9 +1,12 @@
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { CardStateBody, type CardStatus, SkeletonText } from "./card-state";
 import { Panel, PanelHeader } from "./panel";
+import { PressCard } from "./press-card";
 import { RollingNumber } from "./rolling-number";
+import { useThemeColors } from "./theme-colors";
 import { T } from "./typography";
 
 interface StatTileProps {
@@ -13,14 +16,19 @@ interface StatTileProps {
   /** Trailing data-derived header element, like a "+8.4%" delta — shown only when ready. */
   accessory?: ReactNode;
   value: string;
-  unit?: string;
-  caption?: string;
+  unit?: string | undefined;
+  caption?: string | undefined;
   status: CardStatus;
   /** "stat" = 26px value (Today, Trends totals); "headline" = 16px (streak, trend). */
   size?: "stat" | "headline";
   surface?: "card" | "sunken";
   /** Screen readers get one sentence instead of four fragments. */
   accessibilityLabel?: string;
+  /**
+   * Makes the tile open something, marked by a chevron. Only when ready or
+   * empty: a failed tile's retry must not compete with the tile itself.
+   */
+  onPress?: () => void;
 }
 
 /**
@@ -39,23 +47,45 @@ export function StatTile({
   size = "stat",
   surface = "card",
   accessibilityLabel,
+  onPress,
 }: StatTileProps) {
   const { t } = useTranslation();
+  const c = useThemeColors();
   const valueRole = size === "stat" ? "stat" : "headline";
   const captionGap = size === "stat" ? "mt-0.5" : "mt-3";
-  return (
-    <Panel surface={surface} className="flex-1 justify-between">
-      <PanelHeader label={label} right={status.kind === "ready" && accessory ? accessory : icon} />
+  const pressable =
+    onPress !== undefined && (status.kind === "ready" || status.kind === "empty") ? onPress : null;
+  const spoken =
+    status.kind === "ready"
+      ? (accessibilityLabel ?? `${label} ${value} ${unit ?? ""} ${caption ?? ""}`)
+      : status.kind === "loading"
+        ? t("common.loading")
+        : status.kind === "empty"
+          ? `${label}. ${status.message}`
+          : undefined;
+  const adornment = status.kind === "ready" && accessory ? accessory : icon;
+
+  const tile = (
+    // `grow` inside the pressable: flex-1 there would collapse the tile's height.
+    <Panel surface={surface} className={`justify-between ${pressable ? "grow" : "flex-1"}`}>
+      <PanelHeader
+        label={label}
+        right={
+          pressable ? (
+            <View className="flex-row items-center gap-0.5">
+              {adornment}
+              <MaterialIcons name="chevron-right" size={14} color={c.textTertiary} />
+            </View>
+          ) : (
+            adornment
+          )
+        }
+      />
       <View
         className={size === "stat" ? "mt-4" : "mt-1"}
-        accessible
-        accessibilityLabel={
-          status.kind === "ready"
-            ? (accessibilityLabel ?? `${label} ${value} ${unit ?? ""} ${caption ?? ""}`)
-            : status.kind === "loading"
-              ? t("common.loading")
-              : undefined
-        }
+        // The pressable already reads the whole tile as one button.
+        accessible={!pressable}
+        accessibilityLabel={status.kind === "empty" ? undefined : spoken}
       >
         {status.kind === "loading" ? (
           // Mirrors the ready layout line for line so the data lands without a jump —
@@ -94,5 +124,17 @@ export function StatTile({
         )}
       </View>
     </Panel>
+  );
+
+  if (!pressable) return tile;
+  return (
+    <PressCard
+      className="flex-1"
+      onPress={pressable}
+      accessibilityLabel={spoken ?? label}
+      accessibilityHint={t("today.details.openHint")}
+    >
+      {tile}
+    </PressCard>
   );
 }

@@ -163,6 +163,25 @@ export function sevenDayAverage(index: DayIndex, today: DayKey): SevenDayAverage
   };
 }
 
+export interface DayValue {
+  day: DayKey;
+  /** Null = no data that day, left out of the average. */
+  total: number | null;
+}
+
+/** The days behind `sevenDayAverage`, newest first: the window and the one before it. */
+export function sevenDayBreakdown(
+  index: DayIndex,
+  today: DayKey,
+): { current: DayValue[]; previous: DayValue[] } {
+  const n = STATS_RULES.averageWindowDays;
+  const days = Array.from({ length: 2 * n }, (_, i) => {
+    const day = addDaysToKey(today, -(i + 1));
+    return { day, total: index.get(day)?.total ?? null };
+  });
+  return { current: days.slice(0, n), previous: days.slice(n) };
+}
+
 /** Median of the last 7 completed days' valid totals — the goal suggestion in Settings. */
 export function sevenDayMedian(index: DayIndex, today: DayKey): number | null {
   const n = STATS_RULES.averageWindowDays;

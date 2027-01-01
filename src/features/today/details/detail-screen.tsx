@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { ActionButton } from "@/src/ui/action-button";
+import { CardStateBody, type CardStatus } from "@/src/ui/card-state";
+import { Panel } from "@/src/ui/panel";
 import { Screen } from "@/src/ui/screen";
 import { T } from "@/src/ui/typography";
 
@@ -23,6 +25,17 @@ export function DetailScreen({ intro, children }: { intro: string; children: Rea
         <ActionButton label={t("common.done")} variant="secondary" onPress={() => router.back()} />
       </View>
     </Screen>
+  );
+}
+
+/** A data panel with the card's loading / empty / error states. */
+export function DetailPanel({ status, children }: { status: CardStatus; children: ReactNode }) {
+  return (
+    <Panel surface="sunken">
+      <CardStateBody status={status} minHeightClass="min-h-24" centered>
+        {children}
+      </CardStateBody>
+    </Panel>
   );
 }
 

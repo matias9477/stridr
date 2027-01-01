@@ -14,6 +14,7 @@ import {
   percentChange,
   rangeDays,
   sevenDayAverage,
+  sevenDayBreakdown,
   thirtyDayTrend,
   todayProgress,
   weekSummary,
@@ -58,6 +59,23 @@ describe("hourStates", () => {
     const states = hourStates(day({ 9: 100 }), 11);
     expect(states[11]).toBe("empty");
     expect(states[12]).toBe("future");
+  });
+});
+
+describe("sevenDayBreakdown", () => {
+  it("lists the same days the average is made of", () => {
+    const today = "2026-12-30";
+    const health: Record<DayKey, number> = { [today]: 99_000 };
+    for (let i = 1; i <= 14; i++) health[addDaysToKey(today, -i)] = i * 100;
+    delete health[addDaysToKey(today, -3)];
+    const index = indexDays(buildDailyTotals({ health, manual: {}, goals: [], today }));
+    const { current, previous } = sevenDayBreakdown(index, today);
+    const average = sevenDayAverage(index, today);
+
+    expect(current[0]?.day).toBe("2026-12-29");
+    expect(current.map((d) => d.day)).not.toContain(today);
+    expect(averageOf(current.map((d) => d.total)).average).toBe(average.average);
+    expect(averageOf(previous.map((d) => d.total)).average).toBe(average.baseline);
   });
 });
 

@@ -44,10 +44,10 @@ Workflow: commit this spec first, then implement in §Implementation order. The 
 
 | Card | Label | Value | Caption |
 |---|---|---|---|
-| Peak | Busiest hour / Hora pico | 14:00 | 14:00–15:00 · 1,240 steps |
+| Peak | Busiest hour / Hora pico | 14:00 `–15:00` | 1,240 steps |
 | Active | Active time / Tiempo activo | 1h 14m | Minutes with 60+ steps |
 
-- The full hour range does not fit the tile value, so it sits in the caption (the issue's fallback).
+- The full hour range does not fit at value size, so the end time sits in the small unit slot. (The issue's fallback, range in the caption, wrapped on an iPhone 18 Pro and broke the row's alignment.)
 - `StatTile` gets optional press support; tiles elsewhere are unchanged. Tappable tiles show a chevron and read as one VoiceOver button.
 - Tappable when ready or empty; not while loading or failed, so the retry never competes with the tile press.
 - `/details/average`, `/details/distance`, `/details/active-time` (modals, one shared layout, one button to close); the peak tile opens `/details/hourly`. Each says in a sentence or two what the number is.

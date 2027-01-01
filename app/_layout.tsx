@@ -74,6 +74,18 @@ function RootStack() {
         options={{ presentation: "modal", title: t("shareCard.title") }}
       />
       <Stack.Screen
+        name="details/average"
+        options={{ presentation: "modal", title: t("today.metrics.average") }}
+      />
+      <Stack.Screen
+        name="details/distance"
+        options={{ presentation: "modal", title: t("today.metrics.distance") }}
+      />
+      <Stack.Screen
+        name="details/active-time"
+        options={{ presentation: "modal", title: t("today.metrics.activeTime") }}
+      />
+      <Stack.Screen
         name="details/hourly"
         options={{ presentation: "modal", title: t("today.details.hourly.title") }}
       />
